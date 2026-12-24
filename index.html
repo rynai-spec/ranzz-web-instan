@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deploy Web Instan</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="avatar">D</div>
+        <span class="brand-name">DEPZZAM</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" title="Token">🔑</button>
+        <button class="icon-btn theme-btn" id="themeBtn">☀️ Putih</button>
+      </div>
+    </header>
+
+    <!-- Title -->
+    <section class="hero">
+      <h1>Deploy Web Instan</h1>
+      <p>Pilih file atau ZIP, isi nama website, konfirmasi — web langsung tayang di GitHub Pages (.github.io).</p>
+    </section>
+
+    <!-- Steps -->
+    <div class="steps">
+      <div class="step active" data-step="1">1 Pilih File</div>
+      <div class="step-line"></div>
+      <div class="step" data-step="2">2 Nama & Konfirmasi</div>
+      <div class="step-line"></div>
+      <div class="step" data-step="3">3 Web Aktif</div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="card" id="mainCard">
+      <!-- Step 1: Upload -->
+      <div class="step-content" id="step1">
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-icon">☁️</div>
+          <h3>Pilih File atau Arsip ZIP</h3>
+          <p>Klik untuk memilih atau tarik & lepas file<br>.zip, .html, .css, .js, dan aset lainnya.</p>
+          <button class="btn-primary" id="browseBtn">📁 Telusuri File / ZIP</button>
+          <input type="file" id="fileInput" multiple accept=".zip,.html,.css,.js,.png,.jpg,.jpeg,.gif,.svg,.json,.md,.txt" hidden />
+        </div>
+        <div id="fileList" class="file-list hidden"></div>
+      </div>
+
+      <!-- Step 2: Name & Confirm -->
+      <div class="step-content hidden" id="step2">
+        <div class="form-group">
+          <label>Nama Website / Repo</label>
+          <input type="text" id="repoName" placeholder="contoh: my-cool-site" />
+          <small>Akan jadi: username.github.io/<strong id="previewName">...</strong></small>
+        </div>
+        <div class="form-group">
+          <label>GitHub Personal Access Token</label>
+          <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" />
+          <small>Token harus punya scope <code>repo</code>. <a href="https://github.com/settings/tokens" target="_blank">Buat token di sini</a></small>
+        </div>
+        <div class="form-group">
+          <label>GitHub Username</label>
+          <input type="text" id="ghUser" placeholder="username-kamu" />
+        </div>
+        <div class="btn-row">
+          <button class="btn-secondary" id="backBtn">← Kembali</button>
+          <button class="btn-primary" id="deployBtn">🚀 Deploy Sekarang</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Success -->
+      <div class="step-content hidden" id="step3">
+        <div class="success-box">
+          <div class="success-icon">✅</div>
+          <h2>Web Berhasil Aktif!</h2>
+          <p id="successMsg">Website kamu sudah live.</p>
+          <a id="liveLink" href="#" target="_blank" class="btn-primary">🌐 Buka Website</a>
+          <button class="btn-secondary" id="newDeployBtn" style="margin-top:12px">Deploy Lagi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- History -->
+    <section class="history">
+      <div class="history-header">
+        <h3>⏱️ RIWAYAT DEPLOY</h3>
+        <button class="link-btn" id="clearHistory">Hapus Semua</button>
+      </div>
+      <div id="historyList" class="history-list">
+        <p class="empty">Belum ada riwayat deploy.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading" class="loading hidden">
+    <div class="spinner"></div>
+    <p id="loadingText">Sedang deploy...</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
